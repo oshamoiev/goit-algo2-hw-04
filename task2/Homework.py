@@ -4,20 +4,12 @@ from Trie import Trie
 class Homework(Trie):
     def __init__(self):
         super().__init__()
-        self.size = 0
-
 
     def count_words_with_suffix(self, suffix):
         if not isinstance(suffix, str) or not suffix:
             raise TypeError(f"Illegal argument for countWordsWithSuffix: suffix = {suffix} must be a non-empty string")
 
-        keys = self.keys()
-
-        count = 0
-        for key in keys:
-            if key.endswith(suffix):
-                count += 1
-        return count
+        return sum(1 for key in self.keys() if key.endswith(suffix))
 
     def has_prefix(self, prefix):
         if not isinstance(prefix, str) or not prefix:
